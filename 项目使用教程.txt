@@ -1,0 +1,38 @@
+
+
+3. 项目启动步骤
+
+3.1 前端启动
+
+步骤1：打开命令行（CMD或PowerShell）
+
+步骤2：进入前端项目目录
+   cd E:\猫咪健康管理与知识库系统\cat-health-frontend
+
+
+   npm run dev
+   
+   成功后会显示：
+   ➜  Local:   http://localhost:3000/
+   
+步骤5：打开浏览器访问
+   http://localhost:3000/
+
+
+
+3.2 后端启动
+------------
+
+
+   
+   步骤3：找到主类
+      src/main/java/com/cathealth/CatHealthApplication.java
+   
+   步骤4：运行
+      右键文件 -> Run 'CatHealthApplication'
+      或点击行号旁边的绿色三角形 ▶
+   
+   步骤5：查看启动日志
+      看到以下信息表示成功：
+      Started CatHealthApplication in X.XXX seconds
+      Swagger文档地址: http://localhost:8080/swagger-ui.html

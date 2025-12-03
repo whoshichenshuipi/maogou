@@ -1,0 +1,312 @@
+// 全局样式文件
+
+// 全局变量 - 猫咪主题色彩
+:root {
+  --primary-color: #667eea;
+  --primary-light: #8b9ef5;
+  --primary-dark: #4c63d2;
+  --secondary-color: #764ba2;
+  --accent-color: #f093fb;
+  --success-color: #67c23a;
+  --warning-color: #ffa726;
+  --danger-color: #ef5350;
+  --info-color: #909399;
+  
+  // 猫咪主题色
+  --cat-orange: #ff9966;
+  --cat-pink: #ffb3d9;
+  --cat-purple: #c9b3ff;
+  --cat-blue: #99ccff;
+  
+  // 背景色
+  --bg-primary: #f5f7fa;
+  --bg-secondary: #ffffff;
+  --bg-hover: #f0f2ff;
+  
+  // 文字色
+  --text-primary: #303133;
+  --text-regular: #606266;
+  --text-secondary: #909399;
+  --text-placeholder: #c0c4cc;
+  
+  // 边框色
+  --border-color: #dcdfe6;
+  --border-light: #e4e7ed;
+  --border-lighter: #ebeef5;
+  
+  // 阴影
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  
+  // 圆角
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+// 重置样式
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+// 滚动条样式 - 猫爪主题
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  border-radius: 5px;
+  transition: all 0.3s;
+  
+  &:hover {
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent-color) 100%);
+  }
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--bg-primary);
+  border-radius: 5px;
+}
+
+// 通用容器
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.container-fluid {
+  width: 100%;
+  padding: 24px;
+}
+
+// 卡片样式 - 优化版
+.card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+  border: 1px solid var(--border-lighter);
+  
+  &:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+  
+  &.card-gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+  }
+  
+  &.card-cat-theme {
+    border-top: 4px solid var(--cat-orange);
+  }
+}
+
+// 统计卡片
+.stat-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--accent-color) 100%);
+  }
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+  
+  .stat-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+  
+  .stat-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+  }
+  
+  .stat-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+}
+
+// 按钮样式增强
+.btn-cat {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 10px 20px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: var(--shadow-sm);
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// 徽章样式
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  
+  &.badge-success {
+    background: rgba(103, 194, 58, 0.1);
+    color: var(--success-color);
+  }
+  
+  &.badge-warning {
+    background: rgba(255, 167, 38, 0.1);
+    color: var(--warning-color);
+  }
+  
+  &.badge-danger {
+    background: rgba(239, 83, 80, 0.1);
+    color: var(--danger-color);
+  }
+  
+  &.badge-primary {
+    background: rgba(102, 126, 234, 0.1);
+    color: var(--primary-color);
+  }
+}
+
+// 加载动画 - 猫爪
+.loading-paw {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  animation: paw-bounce 1s infinite;
+}
+
+@keyframes paw-bounce {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+}
+
+// 页面标题
+.page-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  
+  .title-icon {
+    font-size: 28px;
+  }
+}
+
+// 空状态
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+  
+  .empty-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+  }
+  
+  .empty-text {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  
+  .empty-description {
+    font-size: 14px;
+    color: var(--text-placeholder);
+  }
+}
+
+// 响应式
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+  
+  .card {
+    padding: 16px;
+  }
+  
+  .page-title {
+    font-size: 20px;
+  }
+}
+
+// 动画
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+// 猫爪装饰
+.paw-decoration {
+  position: relative;
+  
+  &::after {
+    content: '🐾';
+    position: absolute;
+    opacity: 0.1;
+    font-size: 120px;
+    right: -20px;
+    bottom: -20px;
+    transform: rotate(-15deg);
+  }
+}

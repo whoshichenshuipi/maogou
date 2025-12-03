@@ -1,0 +1,169 @@
+# ============================================
+# 猫咪健康管理系统 - 应用配置
+# ============================================
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+  compression:
+    enabled: true
+    mime-types: application/json,application/xml,text/html,text/xml,text/plain
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: on_param
+    include-exception: false
+
+spring:
+  application:
+    name: cat-health-backend
+  
+  # 数据源配置（MySQL 8.0）
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/cat_health_db?useUnicode=true&characterEncoding=utf8mb4&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true
+    username: root
+    password: root
+    # HikariCP 连接池配置
+    hikari:
+      pool-name: CatHealthHikariCP
+      minimum-idle: 5
+      maximum-pool-size: 20
+      auto-commit: true
+      idle-timeout: 30000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      connection-test-query: SELECT 1
+      validation-timeout: 3000
+      leak-detection-threshold: 60000
+  
+  # JPA配置（如果使用JPA，需要添加spring-boot-starter-data-jpa依赖）
+  # jpa:
+  #   hibernate:
+  #     ddl-auto: validate  # validate/update/none/create-drop
+  #     naming:
+  #       physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+  #   show-sql: false
+  #   properties:
+  #     hibernate:
+  #       dialect: org.hibernate.dialect.MySQL8Dialect
+  #       format_sql: true
+  #       use_sql_comments: true
+  #       jdbc:
+  #         batch_size: 20
+  #         order_inserts: true
+  #         order_updates: true
+  
+  # 文件上传配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 50MB
+      file-size-threshold: 2KB
+  
+  # Jackson JSON配置
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+      indent-output: false
+      fail-on-empty-beans: false
+    deserialization:
+      fail-on-unknown-properties: false
+    mapper:
+      default-view-inclusion: false
+  
+  # 安全配置
+  security:
+    user:
+      name: admin
+      password: admin123
+      roles: ADMIN
+  
+  # 跨域配置（也可在CorsConfig中配置）
+  web:
+    cors:
+      allowed-origins: "*"
+      allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+      allowed-headers: "*"
+      allow-credentials: true
+      max-age: 3600
+
+# 自定义配置
+data:
+  path: src/main/resources/data/
+  # 数据存储模式：json 或 database
+  storage-mode: json  # json/database
+
+# JWT配置
+jwt:
+  secret: cat-health-secret-key-2025-please-change-in-production
+  expiration: 604800000  # 7天（毫秒）
+  header: Authorization
+  prefix: Bearer 
+
+# Swagger/OpenAPI配置
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    operations-sorter: method
+    tags-sorter: alpha
+    doc-expansion: none
+    display-request-duration: true
+    try-it-out-enabled: true
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/api/**'
+      display-name: '猫咪健康管理系统 API'
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.cathealth: DEBUG
+    org.springframework: INFO
+    org.springframework.web: INFO
+    org.springframework.security: DEBUG
+    org.hibernate: INFO
+    com.zaxxer.hikari: INFO
+    org.springframework.jdbc: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"
+  file:
+    name: logs/cat-health-backend.log
+    max-size: 10MB
+    max-history: 30
+    total-size-cap: 1GB
+
+# 管理端点配置（Actuator，如果添加了依赖）
+# management:
+#   endpoints:
+#     web:
+#       exposure:
+#         include: health,info,metrics
+#   endpoint:
+#     health:
+#       show-details: when-authorized
+#   info:
+#     env:
+#       enabled: true
+
+# 缓存配置（如果使用缓存）
+# spring.cache:
+#   type: simple
+#   cache-names: breeds,diseases,profiles
+#   caffeine:
+#     spec: maximumSize=500,expireAfterWrite=1h

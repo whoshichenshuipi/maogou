@@ -1,0 +1,98 @@
+{
+  "profiles": [
+    {
+      "id": 1,
+      "userId": 1,
+      "name": "小白",
+      "breedId": 1,
+      "birthDate": "2022-03-15",
+      "gender": "公",
+      "neutered": true,
+      "weight": 5.2,
+      "coatColor": "银渐层",
+      "specialMarks": "左耳有小缺口",
+      "photos": [
+        "/images/cats/cat1-1.jpg",
+        "/images/cats/cat1-2.jpg",
+        "/images/cats/cat1-3.jpg"
+      ],
+      "model3dUrl": "/models/british-shorthair.glb",
+      "createdAt": "2025-01-10T10:30:00Z",
+      "updatedAt": "2025-11-15T14:20:00Z"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "name": "橘子",
+      "breedId": 8,
+      "birthDate": "2021-07-20",
+      "gender": "公",
+      "neutered": false,
+      "weight": 6.8,
+      "coatColor": "橘色",
+      "specialMarks": "右前爪有白色斑点",
+      "photos": [
+        "/images/cats/cat2-1.jpg"
+      ],
+      "model3dUrl": null,
+      "createdAt": "2025-02-01T08:00:00Z",
+      "updatedAt": "2025-11-10T16:45:00Z"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "name": "小黑",
+      "breedId": 6,
+      "birthDate": "2023-05-10",
+      "gender": "母",
+      "neutered": true,
+      "weight": 4.1,
+      "coatColor": "黑色",
+      "specialMarks": "无",
+      "photos": [
+        "/images/cats/cat3-1.jpg",
+        "/images/cats/cat3-2.jpg"
+      ],
+      "model3dUrl": null,
+      "createdAt": "2025-06-01T09:15:00Z",
+      "updatedAt": "2025-11-16T10:30:00Z"
+    },
+    {
+      "id": 4,
+      "userId": 3,
+      "name": "咪咪",
+      "breedId": 5,
+      "birthDate": "2020-12-25",
+      "gender": "母",
+      "neutered": true,
+      "weight": 4.8,
+      "coatColor": "海豹重点色",
+      "specialMarks": "蓝眼睛特别漂亮",
+      "photos": [
+        "/images/cats/cat4-1.jpg"
+      ],
+      "model3dUrl": "/models/ragdoll.glb",
+      "createdAt": "2025-01-15T14:00:00Z",
+      "updatedAt": "2025-11-17T09:00:00Z"
+    },
+    {
+      "id": 5,
+      "userId": 3,
+      "name": "大壮",
+      "breedId": 3,
+      "birthDate": "2019-08-30",
+      "gender": "公",
+      "neutered": true,
+      "weight": 9.5,
+      "coatColor": "棕虎斑",
+      "specialMarks": "体型巨大",
+      "photos": [
+        "/images/cats/cat5-1.jpg",
+        "/images/cats/cat5-2.jpg"
+      ],
+      "model3dUrl": null,
+      "createdAt": "2025-03-20T11:30:00Z",
+      "updatedAt": "2025-11-14T15:20:00Z"
+    }
+  ]
+}

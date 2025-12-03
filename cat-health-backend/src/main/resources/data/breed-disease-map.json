@@ -1,0 +1,89 @@
+{
+  "mappings": [
+    {
+      "breedId": 1,
+      "diseaseId": 1,
+      "riskLevel": "高"
+    },
+    {
+      "breedId": 1,
+      "diseaseId": 5,
+      "riskLevel": "中"
+    },
+    {
+      "breedId": 1,
+      "diseaseId": 8,
+      "riskLevel": "中"
+    },
+    {
+      "breedId": 2,
+      "diseaseId": 1,
+      "riskLevel": "高"
+    },
+    {
+      "breedId": 2,
+      "diseaseId": 2,
+      "riskLevel": "中"
+    },
+    {
+      "breedId": 2,
+      "diseaseId": 3,
+      "riskLevel": "高"
+    },
+    {
+      "breedId": 2,
+      "diseaseId": 6,
+      "riskLevel": "高"
+    },
+    {
+      "breedId": 3,
+      "diseaseId": 2,
+      "riskLevel": "高"
+    },
+    {
+      "breedId": 3,
+      "diseaseId": 4,
+      "riskLevel": "中"
+    },
+    {
+      "breedId": 3,
+      "diseaseId": 7,
+      "riskLevel": "中"
+    },
+    {
+      "breedId": 4,
+      "diseaseId": 3,
+      "riskLevel": "中"
+    },
+    {
+      "breedId": 4,
+      "diseaseId": 9,
+      "riskLevel": "中"
+    },
+    {
+      "breedId": 5,
+      "diseaseId": 2,
+      "riskLevel": "高"
+    },
+    {
+      "breedId": 5,
+      "diseaseId": 10,
+      "riskLevel": "中"
+    },
+    {
+      "breedId": 6,
+      "diseaseId": 8,
+      "riskLevel": "低"
+    },
+    {
+      "breedId": 7,
+      "diseaseId": 11,
+      "riskLevel": "高"
+    },
+    {
+      "breedId": 7,
+      "diseaseId": 12,
+      "riskLevel": "中"
+    }
+  ]
+}
